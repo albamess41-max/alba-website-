@@ -1,0 +1,9 @@
+node_modules
+.next
+out
+
+# local env, Vercel link, build info, logs
+.env*
+.vercel
+tsconfig.tsbuildinfo
+*.log
