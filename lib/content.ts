@@ -91,6 +91,8 @@ export const DISHES = {
   porotta: { en: "Porotta", ml: "പൊറോട്ട", art: "porotta" },
   eggCurry: { en: "Egg curry", ml: "മുട്ടക്കറി", art: "egg" },
   eggFriedRice: { en: "Egg fried rice", ml: "എഗ്ഗ് ഫ്രൈഡ് റൈസ്", art: "friedRice" },
+  chickenStew: { en: "Chicken stew", ml: "ചിക്കൻ സ്റ്റ്യൂ", art: "chicken" },
+  soyaCurry: { en: "Soya bean curry", ml: "സോയാബീൻ കറി", art: "curry" },
 } satisfies Record<string, L & { art: Art }>;
 
 export type DishId = keyof typeof DISHES;
@@ -108,32 +110,32 @@ const plates = (day: string, lunch = day): Record<Meal, string> => ({
 });
 
 // The weekly menu, Monday to Saturday — exactly as the business serves it. No Sunday service.
-// Wednesday lunch has no pickle (confirmed by the owner).
+// Matches the owner's menu poster. Wednesday lunch includes pickle on the poster (an earlier note said it didn't).
 export const WEEKLY_MENU: DayMenu[] = [
   { day: "Monday", photo: "/meals/monday-lunch.webp", plates: plates("monday"), meals: {
     Breakfast: ["idiyappam", "kadala"],
     Lunch: ["rice", "curry", "vegSides", "eggOmelette", "pickle"],
-    Dinner: ["gheeRice", "chickenCurry"] } },
+    Dinner: ["porotta", "eggCurry"] } },
   { day: "Tuesday", photo: "/meals/fishfry-lunch.webp", plates: plates("tuesday", "fishfry"), meals: {
     Breakfast: ["appam", "greenPeas"],
     Lunch: ["rice", "curry", "vegSides", "fishFry", "pickle"],
     Dinner: ["chapatti", "channa"] } },
   { day: "Wednesday", photo: "/meals/wednesday-lunch.webp", plates: plates("wednesday"), meals: {
     Breakfast: ["puttu", "payar"],
-    Lunch: ["gheeRice", "chickenRoast"],
+    Lunch: ["gheeRice", "chickenRoast", "pickle"],
     Dinner: ["appam", "vegKuruma"] } },
   { day: "Thursday", photo: "/meals/fishfry-lunch.webp", plates: plates("thursday", "fishfry"), meals: {
     Breakfast: ["idli", "sambar"],
     Lunch: ["rice", "curry", "vegSides", "fishFry", "pickle"],
-    Dinner: ["porotta", "eggCurry"] } },
+    Dinner: ["idiyappam", "chickenStew"] } },
   { day: "Friday", photo: "/meals/friday-chicken-lunch.webp", plates: plates("friday", "friday-chicken"), meals: {
     Breakfast: ["dosa", "chammanthi"],
     Lunch: ["rice", "chickenCurry", "salad", "pickle"],
-    Dinner: ["eggFriedRice"] } },
+    Dinner: ["chapatti", "soyaCurry"] } },
   { day: "Saturday", photo: "/meals/saturday-lunch.webp", plates: plates("saturday"), meals: {
-    Breakfast: ["poori", "bhaji"],
+    Breakfast: ["puttu", "kadala"],
     Lunch: ["rice", "curry", "vegSides", "eggBhurji", "pickle"],
-    Dinner: ["idiyappam", "greenPeas"] } },
+    Dinner: ["appam", "eggCurry"] } },
 ];
 
 // When each meal starts, in Kochi time ("HH:MM"). Not confirmed yet — leave empty and the site
@@ -153,7 +155,7 @@ export interface Plan { id: string; name: L; meals: Meal[]; price: number; summa
 export const PLANS: Plan[] = [
   { id: "breakfast", name: { en: "Breakfast", ml: "പ്രഭാതഭക്ഷണം" }, meals: ["Breakfast"], price: 1300,
     summary: { en: "A Kerala breakfast every morning, Monday to Saturday.", ml: "തിങ്കൾ മുതൽ ശനി വരെ എല്ലാ ദിവസവും രാവിലെ ഒരു കേരള പ്രഭാതഭക്ഷണം." } },
-  { id: "lunch", name: { en: "Lunch", ml: "ഉച്ചഭക്ഷണം" }, meals: ["Lunch"], price: 2200,
+  { id: "lunch", name: { en: "Lunch", ml: "ഉച്ചഭക്ഷണം" }, meals: ["Lunch"], price: 2080,
     summary: { en: "A proper midday meal, Monday to Saturday.", ml: "തിങ്കൾ മുതൽ ശനി വരെ നല്ലൊരു ഉച്ചയൂണ്." } },
   { id: "dinner", name: { en: "Dinner", ml: "അത്താഴം" }, meals: ["Dinner"], price: 1300,
     summary: { en: "Dinner sorted every evening, Monday to Saturday.", ml: "തിങ്കൾ മുതൽ ശനി വരെ എല്ലാ വൈകുന്നേരവും അത്താഴം റെഡി." } },
@@ -161,9 +163,9 @@ export const PLANS: Plan[] = [
     summary: { en: "Breakfast, lunch and dinner, Monday to Saturday.", ml: "തിങ്കൾ മുതൽ ശനി വരെ പ്രഭാതഭക്ഷണവും ഉച്ചഭക്ഷണവും അത്താഴവും." } },
 ];
 
-export const separateTotal = PLANS.filter((p) => !p.complete).reduce((n, p) => n + p.price, 0); // 4800
+export const separateTotal = PLANS.filter((p) => !p.complete).reduce((n, p) => n + p.price, 0); // 4680
 export const completePlan = PLANS.find((p) => p.complete)!;
-export const completeSaving = separateTotal - completePlan.price; // 640
+export const completeSaving = separateTotal - completePlan.price; // 520
 
 // Areas where customers can ask about service. Not branches; no addresses.
 export const AREAS: L[] = [
@@ -184,8 +186,8 @@ export const FAQS: { q: L; a: L }[] = [
   {
     q: { en: "How much does an ALBA MESS meal plan cost?", ml: "ALBA MESS മീൽ പ്ലാനിന് എത്ര രൂപയാണ്?" },
     a: {
-      en: "Breakfast is ₹1,300 a month, lunch is ₹2,200 a month and dinner is ₹1,300 a month. The complete plan with all three meals is ₹4,160 a month.",
-      ml: "പ്രഭാതഭക്ഷണത്തിന് മാസം ₹1,300, ഉച്ചഭക്ഷണത്തിന് മാസം ₹2,200, അത്താഴത്തിന് മാസം ₹1,300. മൂന്നു നേരവും ഉൾപ്പെടുന്ന സമ്പൂർണ്ണ പ്ലാനിന് മാസം ₹4,160.",
+      en: "Breakfast is ₹1,300 a month, lunch is ₹2,080 a month and dinner is ₹1,300 a month. The complete plan with all three meals is ₹4,160 a month.",
+      ml: "പ്രഭാതഭക്ഷണത്തിന് മാസം ₹1,300, ഉച്ചഭക്ഷണത്തിന് മാസം ₹2,080, അത്താഴത്തിന് മാസം ₹1,300. മൂന്നു നേരവും ഉൾപ്പെടുന്ന സമ്പൂർണ്ണ പ്ലാനിന് മാസം ₹4,160.",
     },
   },
   {
@@ -202,8 +204,8 @@ export const FAQS: { q: L; a: L }[] = [
   {
     q: { en: "What is on the weekly menu?", ml: "ആഴ്ചയിലെ മെനുവിൽ എന്തൊക്കെയുണ്ട്?" },
     a: {
-      en: "A set breakfast, lunch and dinner for each day — for example idiyappam with kadala curry, appam with green peas curry, puttu with payar curry, rice meals with a fish fry or egg special, ghee rice with chicken curry, rice with chicken curry on Friday and porotta with egg curry on Thursday. The full menu is on the Weekly Menu page.",
-      ml: "ഓരോ ദിവസത്തിനും നിശ്ചിത പ്രഭാതഭക്ഷണവും ഉച്ചഭക്ഷണവും അത്താഴവും — ഉദാഹരണത്തിന് ഇടിയപ്പവും കടലക്കറിയും, അപ്പവും ഗ്രീൻപീസ് കറിയും, പുട്ടും പയർ കറിയും, മീൻ വറുത്തതോ മുട്ട സ്പെഷ്യലോ ഉള്ള ഊണ്, നെയ്ച്ചോറും ചിക്കൻ കറിയും, വെള്ളിയാഴ്ച ചോറും ചിക്കൻ കറിയും, വ്യാഴാഴ്ച പൊറോട്ടയും മുട്ടക്കറിയും. മുഴുവൻ മെനു 'ആഴ്ചയിലെ മെനു' പേജിലുണ്ട്.",
+      en: "A set breakfast, lunch and dinner for each day — for example idiyappam with kadala curry, appam with green peas curry, puttu with payar curry, rice meals with a fish fry or egg special, ghee rice with chicken roast on Wednesday, rice with chicken curry on Friday, porotta with egg curry on Monday and idiyappam with chicken stew on Thursday. The full menu is on the Weekly Menu page.",
+      ml: "ഓരോ ദിവസത്തിനും നിശ്ചിത പ്രഭാതഭക്ഷണവും ഉച്ചഭക്ഷണവും അത്താഴവും — ഉദാഹരണത്തിന് ഇടിയപ്പവും കടലക്കറിയും, അപ്പവും ഗ്രീൻപീസ് കറിയും, പുട്ടും പയർ കറിയും, മീൻ വറുത്തതോ മുട്ട സ്പെഷ്യലോ ഉള്ള ഊണ്, ബുധനാഴ്ച നെയ്ച്ചോറും ചിക്കൻ റോസ്റ്റും, വെള്ളിയാഴ്ച ചോറും ചിക്കൻ കറിയും, തിങ്കളാഴ്ച പൊറോട്ടയും മുട്ടക്കറിയും, വ്യാഴാഴ്ച ഇടിയപ്പവും ചിക്കൻ സ്റ്റ്യൂവും. മുഴുവൻ മെനു 'ആഴ്ചയിലെ മെനു' പേജിലുണ്ട്.",
     },
   },
   {

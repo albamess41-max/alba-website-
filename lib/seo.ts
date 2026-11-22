@@ -33,7 +33,7 @@ export const PAGES: Record<PageKey, { path: string; title: L; description: L; ab
     path: "/menu",
     title: { en: "Weekly Menu — Kerala Breakfast, Lunch & Dinner", ml: "ആഴ്ചയിലെ മെനു — കേരള പ്രഭാതഭക്ഷണം, ഉച്ചഭക്ഷണം, അത്താഴം" },
     description: {
-      en: "ALBA MESS weekly menu, Monday to Saturday: appam, puttu and idiyappam for breakfast, Kerala rice meals for lunch, ghee rice, porotta and more for dinner.",
+      en: "ALBA MESS weekly menu, Monday to Saturday: appam, puttu and idiyappam for breakfast, Kerala rice meals for lunch, porotta, chapatti, appam and more for dinner.",
       ml: "ALBA MESS ആഴ്ചയിലെ മെനു, തിങ്കൾ–ശനി: അപ്പം, പുട്ട്, ഇടിയപ്പം; ഉച്ചയ്ക്ക് കേരള ഊണ്; അത്താഴത്തിന് നെയ്ച്ചോറ്, പൊറോട്ട എന്നിവയും.",
     },
   },
