@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { Italiana, Manrope, Noto_Sans_Malayalam, Noto_Serif_Malayalam, Playfair_Display, Sacramento } from "next/font/google";
 import "../globals.css";
+import "../intro.css";
 import CoastFooter from "@/components/coast/CoastFooter";
 import CoastHeader from "@/components/coast/CoastHeader";
 import SmoothScroll from "@/components/coast/SmoothScroll";
@@ -67,7 +68,7 @@ export default async function LangLayout({ children, params }: { children: React
       <body>
         <JsonLd data={siteGraph(locale)} />
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-full focus:bg-ivory focus:px-5 focus:py-3 focus:text-canopy">{t(locale).skip}</a>
-        <Intro />
+        <Intro locale={locale} />
         <CoastHeader locale={locale} />
         <main id="main" className="pt-[72px]">{children}</main>
         <CoastFooter locale={locale} />
